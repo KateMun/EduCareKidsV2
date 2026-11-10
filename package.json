@@ -1,0 +1,26 @@
+{
+  "name": "educare-kids-v2",
+  "version": "1.0.0",
+  "description": "EduCare Kids V2 — Sistema Integral de Centro Infantil y Pedagógico (Arquitectura en 3 Capas)",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "db:setup": "node scripts/setup-db.mjs",
+    "db:seed": "node scripts/seed-db.mjs"
+  },
+  "dependencies": {
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.3"
+  }
+}
