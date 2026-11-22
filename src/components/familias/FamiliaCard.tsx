@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { FamiliaConElegibilidad } from '@/core/services/DistanceEligibilityService';
 import { Badge } from '@/components/ui/Badge';
 
@@ -42,6 +43,13 @@ export function FamiliaCard({ familia, onEdit, onDeactivate }: FamiliaCardProps)
 
       {isActive && familia.id_familia && (
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
+          <Link
+            href={`/menores?id_familia=${familia.id_familia}`}
+            className="btn btn-primary"
+            style={{ textDecoration: 'none' }}
+          >
+            Ver menores y alérgenos
+          </Link>
           <button type="button" className="btn btn-secondary" onClick={() => onEdit(familia)}>
             Editar
           </button>
