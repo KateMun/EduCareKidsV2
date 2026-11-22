@@ -5,6 +5,7 @@ import type {
   MenorFilterOptions,
   UpdateMenorDTO,
 } from '../domain/entities/Menor.ts';
+import type { IAlergenoRepository } from '../domain/repositories/IAlergenoRepository.ts';
 import type { IFamiliaRepository } from '../domain/repositories/IFamiliaRepository.ts';
 import type { IMenorRepository } from '../domain/repositories/IMenorRepository.ts';
 import { FamiliaNotFoundError } from './FamiliaService.ts';
@@ -31,10 +32,16 @@ export class MenorValidationError extends Error {
 export class MenorService {
   private readonly menorRepo: IMenorRepository;
   private readonly familiaRepo: IFamiliaRepository;
+  private readonly alergenoRepo?: IAlergenoRepository;
 
-  constructor(menorRepo: IMenorRepository, familiaRepo: IFamiliaRepository) {
+  constructor(
+    menorRepo: IMenorRepository,
+    familiaRepo: IFamiliaRepository,
+    alergenoRepo?: IAlergenoRepository
+  ) {
     this.menorRepo = menorRepo;
     this.familiaRepo = familiaRepo;
+    this.alergenoRepo = alergenoRepo;
   }
 
   /**
@@ -115,11 +122,16 @@ export class MenorService {
   }
 
   /**
-   * DELETE: Baja lógica (`activo = 0`) preservando el histórico de citas y facturación.
+   * DELETE: Baja lógica (`activo = 0`) preservando el histórico de citas y facturación,
+   * y archivando de forma coherente los alérgenos activos asociados al menor.
    */
   public darDeBaja(id: number): boolean {
     this.obtenerPorId(id);
-    return this.menorRepo.softDelete(id);
+    const deleted = this.menorRepo.softDelete(id);
+    if (deleted && this.alergenoRepo) {
+      this.alergenoRepo.softDeleteByMenorId(id);
+    }
+    return deleted;
   }
 
   private enrichWithAge(menor: Menor, referenceDate: Date | string): MenorConEdad {
