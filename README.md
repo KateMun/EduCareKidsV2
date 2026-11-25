@@ -1,7 +1,7 @@
 # EduCare Kids V2 — Sistema Integral de Centro Infantil y Pedagógico
 
 > **Arquitectura:** 3 Capas (Next.js 14 / React 18 · Node.js / TypeScript `strict` · SQLite 3FN nativo `node:sqlite`)  
-> **Estado Actual:** Base arquitectónica 3FN del Sprint 1 certificada (`ECK-7`, `ECK-8`, `ECK-9` — **9 SP** | 6 suites / 17 tests en verde)
+> **Estado Actual:** Sprint 1 certificado al 100 % (**23 / 23 SP** · `ECK-7` a `ECK-12` | 15 suites / 43 tests en verde)
 
 ---
 
@@ -43,3 +43,11 @@ npm run build
 * **Esquema 3FN (`ECK-7`):** 17 tablas físicas verificadas con integridad referencial (`PRAGMA foreign_keys = ON`), restricciones `CHECK` (`0 < radio_max_km <= 25.0`, `margen_minutos >= 0`) y CRUD 15 completo (`configuracion_sede`).
 * **Arnés de Pruebas y Trazabilidad (`ECK-8`):** Vitest + TypeScript configurados en `< 1 s`, helper SQLite `:memory:` aislado (`createTestDatabase` / `closeTestDatabase`), smoke tests CRUD 15 y catálogo formal `CU-01`..`CU-16` mapeado a claves Jira `ECK-*`.
 * **Validación QA Base (`ECK-9`):** Suite `PRU-02` (`test/qa/pru_02_schema_certification.test.ts`) y pruebas de valores límite (`test/qa/crud15_boundary_rules.test.ts`) certificando **6 archivos / 17 pruebas en verde**.
+
+---
+
+## 4. Cierre y Certificación del Sprint 1 (`ECK-10` · `ECK-11` · `ECK-12`)
+
+* **Módulo Familiar (`ECK-10`):** CRUD 01 (`familias`), validación de cobertura presencial/online (`radio_max_km <= 25 km`), API `/api/familias` y catálogo visual en `/familias`.
+* **Menores y Alérgenos (`ECK-11`):** Calculadora pura `calculateChildAge` en 3FN (`LACTANTE_0_2` `+30%`, `INFANTIL_3_5` `+15%`, `ESCOLAR_MAYOR_5` `+0%`), CRUD 02 (`menores`), CRUD 03 (`alergenos_menores`), APIs `/api/menores` + `/api/alergenos` y expediente adaptativo en `/menores`.
+* **Validación Final Sprint 1 (`ECK-12`):** Suite unitaria `PRU-01` (`test/unit/age_calculator.test.ts`), integración relacional 3FN `PRU-02` (`test/integration/modulo_01_familias_menores.test.ts`) e [Informe de Avance del Sprint 1](./informes/SPRINT_1_INFORME_AVANCE.md) (**15 suites / 43 pruebas en verde**, `tsc --noEmit` y `next build` OK).
