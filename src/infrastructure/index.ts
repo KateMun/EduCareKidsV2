@@ -4,3 +4,4 @@ export * from './repositories/SedeConfigRepository.ts';
 export * from './repositories/FamiliaRepository.ts';
 export * from './repositories/MenorRepository.ts';
 export * from './repositories/AlergenoRepository.ts';
+export * from './repositories/ServicioRepository.ts';
