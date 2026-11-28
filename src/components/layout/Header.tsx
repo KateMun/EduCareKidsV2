@@ -29,6 +29,7 @@ export function Header() {
             <Link href="/" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Sede</Link>
             <Link href="/familias" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Familias</Link>
             <Link href="/menores" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Menores y Alérgenos</Link>
+            <Link href="/tarifas" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Servicios y Tarifas</Link>
           </nav>
         </div>
         <Badge label="Sprint 1 · 3FN SQLite" />
