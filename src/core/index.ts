@@ -16,6 +16,7 @@ export * from './services/MenorService.ts';
 export * from './services/AlergenoService.ts';
 export * from './services/ServicioService.ts';
 export * from './services/TarifaEdadService.ts';
+export * from './services/PricingEngine.ts';
 export * from './services/DistanceEligibilityService.ts';
 export * from './services/ageCalculator.ts';
 export * from './use-cases/GetActiveSedeUseCase.ts';
