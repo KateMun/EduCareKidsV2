@@ -19,6 +19,7 @@ export * from './services/AlergenoService.ts';
 export * from './services/ServicioService.ts';
 export * from './services/TarifaEdadService.ts';
 export * from './services/MateriaService.ts';
+export * from './services/ServicioMateriaEligibilityService.ts';
 export * from './services/PricingEngine.ts';
 export * from './services/DistanceEligibilityService.ts';
 export * from './services/ageCalculator.ts';
