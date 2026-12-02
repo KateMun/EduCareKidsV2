@@ -6,3 +6,4 @@ export * from './repositories/MenorRepository.ts';
 export * from './repositories/AlergenoRepository.ts';
 export * from './repositories/ServicioRepository.ts';
 export * from './repositories/TarifaEdadRepository.ts';
+export * from './repositories/MateriaRepository.ts';
