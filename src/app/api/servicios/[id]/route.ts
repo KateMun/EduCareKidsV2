@@ -4,6 +4,7 @@ import {
   createCatalogoTarifasServices,
   handleCatalogoApiError,
   parsePositiveId,
+  safeRevalidateCatalogoTags,
 } from '../_helpers';
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     const body = (await request.json()) as UpdateServicioDTO;
     const { servicioService } = createCatalogoTarifasServices();
     const updated = servicioService.actualizarServicio(id, body);
+    safeRevalidateCatalogoTags();
 
     return NextResponse.json({ success: true, data: updated });
   } catch (error: unknown) {
