@@ -1,7 +1,7 @@
 # EduCare Kids V2 — Sistema Integral de Centro Infantil y Pedagógico
 
 > **Arquitectura:** 3 Capas (Next.js 14 / React 18 · Node.js / TypeScript `strict` · SQLite 3FN nativo `node:sqlite`)  
-> **Estado Actual:** Sprint 1 certificado al 100 % (**23 / 23 SP** · `ECK-7` a `ECK-12` | 15 suites / 43 tests en verde)
+> **Estado Actual:** Sprint 1 y Sprint 2 certificados al 100 % (**37 SP acumulados · 22 % alcance base** · `ECK-7` a `ECK-15` | 24 suites / 64 tests en verde)
 
 ---
 
@@ -51,3 +51,11 @@ npm run build
 * **Módulo Familiar (`ECK-10`):** CRUD 01 (`familias`), validación de cobertura presencial/online (`radio_max_km <= 25 km`), API `/api/familias` y catálogo visual en `/familias`.
 * **Menores y Alérgenos (`ECK-11`):** Calculadora pura `calculateChildAge` en 3FN (`LACTANTE_0_2` `+30%`, `INFANTIL_3_5` `+15%`, `ESCOLAR_MAYOR_5` `+0%`), CRUD 02 (`menores`), CRUD 03 (`alergenos_menores`), APIs `/api/menores` + `/api/alergenos` y expediente adaptativo en `/menores`.
 * **Validación Final Sprint 1 (`ECK-12`):** Suite unitaria `PRU-01` (`test/unit/age_calculator.test.ts`), integración relacional 3FN `PRU-02` (`test/integration/modulo_01_familias_menores.test.ts`) e [Informe de Avance del Sprint 1](./informes/SPRINT_1_INFORME_AVANCE.md) (**15 suites / 43 pruebas en verde**, `tsc --noEmit` y `next build` OK).
+
+---
+
+## 5. Cierre y Certificación del Sprint 2 (`ECK-13` · `ECK-14` · `ECK-15`)
+
+* **Servicios y Tarifas Dinámicas (`ECK-13`):** CRUD 04 (`servicios`), CRUD 05 (`tarifas_edad`), motor `PricingCalculationEngine` en céntimos enteros (`+30%` lactantes, `+15%` infantil, `0%` >5 años), APIs `/api/servicios` + `/api/tarifas-edad` + `/api/tarifas-edad/cotizar` y panel + simulador en vivo en `/tarifas`.
+* **Materias Escolares y Catálogo Público (`ECK-14`):** CRUD 06 (`materias_apoyo`), compatibilidad referencial `ServicioMateriaEligibilityService` (prohibiendo asignaturas en `SRV_NINERA`), catálogo público en `/catalogo` y APIs `/api/materias` + `/api/tarifas/calcular`.
+* **Validación Final Sprint 2 (`ECK-15`):** Suite `PRU-01` (`test/unit/pricing_engine.test.ts`), integración 3FN CRUD 01..06 `PRU-02` (`test/integration/modulo_02_catalogo_tarifas.test.ts`) e [Informe de Avance del Sprint 2](./informes/SPRINT_2_INFORME_AVANCE.md) (**24 suites / 64 pruebas en verde**, `tsc --noEmit` y `next build` OK).
