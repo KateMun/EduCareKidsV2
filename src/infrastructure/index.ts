@@ -7,3 +7,4 @@ export * from './repositories/AlergenoRepository.ts';
 export * from './repositories/ServicioRepository.ts';
 export * from './repositories/TarifaEdadRepository.ts';
 export * from './repositories/MateriaRepository.ts';
+export * from './repositories/CitaRepository.ts';
