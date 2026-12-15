@@ -7,12 +7,16 @@ export default function TarifasPage() {
   const { servicioService, tarifaService } = ensureCatalogoInicializado();
   const { items } = servicioService.listarServicios({ activo: 1, limit: 100 });
 
-  const initialServicios = items.map((servicio) => ({
-    ...servicio,
-    tarifas_edad: servicio.id_servicio
-      ? tarifaService.listarPorServicio(servicio.id_servicio, 1)
-      : [],
-  }));
+  const initialServicios = JSON.parse(
+    JSON.stringify(
+      items.map((servicio) => ({
+        ...servicio,
+        tarifas_edad: servicio.id_servicio
+          ? tarifaService.listarPorServicio(servicio.id_servicio, 1)
+          : [],
+      }))
+    )
+  );
 
   return (
     <section style={{ display: 'grid', gap: '1.25rem' }}>

@@ -28,7 +28,10 @@ export default function CatalogoPage() {
         </p>
       </div>
 
-      <CatalogoPublicoClient initialServicios={servicios} initialMaterias={materias} />
+      <CatalogoPublicoClient
+        initialServicios={JSON.parse(JSON.stringify(servicios))}
+        initialMaterias={JSON.parse(JSON.stringify(materias))}
+      />
     </section>
   );
 }
