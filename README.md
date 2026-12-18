@@ -1,7 +1,7 @@
 # EduCare Kids V2 — Sistema Integral de Centro Infantil y Pedagógico
 
 > **Arquitectura:** 3 Capas (Next.js 14 / React 18 · Node.js / TypeScript `strict` · SQLite 3FN nativo `node:sqlite`)  
-> **Estado Actual:** Sprint 1 y Sprint 2 certificados al 100 % (**37 SP acumulados · 22 % alcance base** · `ECK-7` a `ECK-15` | 24 suites / 64 tests en verde)
+> **Estado Actual:** Sprints 1, 2 y 3 certificados al 100 % (**52 SP acumulados** · `ECK-7` a `ECK-18` | 35 suites / 85 tests en verde)
 
 ---
 
@@ -59,3 +59,11 @@ npm run build
 * **Servicios y Tarifas Dinámicas (`ECK-13`):** CRUD 04 (`servicios`), CRUD 05 (`tarifas_edad`), motor `PricingCalculationEngine` en céntimos enteros (`+30%` lactantes, `+15%` infantil, `0%` >5 años), APIs `/api/servicios` + `/api/tarifas-edad` + `/api/tarifas-edad/cotizar` y panel + simulador en vivo en `/tarifas`.
 * **Materias Escolares y Catálogo Público (`ECK-14`):** CRUD 06 (`materias_apoyo`), compatibilidad referencial `ServicioMateriaEligibilityService` (prohibiendo asignaturas en `SRV_NINERA`), catálogo público en `/catalogo` y APIs `/api/materias` + `/api/tarifas/calcular`.
 * **Validación Final Sprint 2 (`ECK-15`):** Suite `PRU-01` (`test/unit/pricing_engine.test.ts`), integración 3FN CRUD 01..06 `PRU-02` (`test/integration/modulo_02_catalogo_tarifas.test.ts`) e [Informe de Avance del Sprint 2](./informes/SPRINT_2_INFORME_AVANCE.md) (**24 suites / 64 pruebas en verde**, `tsc --noEmit` y `next build` OK).
+
+---
+
+## 6. Cierre y Certificación del Sprint 3 (`ECK-16` · `ECK-17` · `ECK-18`)
+
+* **Calendario Reactivo y Turnos (`ECK-16`):** CRUD 07 (`citas`), CRUD 08 (`franjas_horarias`), generador `VirtualMeetingLinkService` (Meet/Zoom en `SRV_CLASE_ONLINE`), APIs `/api/citas` + `/api/franjas` e interfaz semanal/mensual en `/calendario`.
+* **Zonas Viales y Motor Autónomo `P01` (`ECK-17`):** CRUD 09 (`zonas_desplazamiento` <= 25 km), CRUD 10 (`bloqueos_viales`), transacciones ACID `P01RoadMovementEngine` (cita + 2 bloqueos de 20 min), sincronización en cascada `P01AgendaSyncService` y APIs `/api/citas/p01`.
+* **Validación Final Sprint 3 (`ECK-18`):** Suites `PRU-03` (`test/qa/pru_03_distance_limit.test.ts`), `PRU-04` (`test/qa/pru_04_vial_blocks.test.ts`), `PRU-06` (`test/qa/pru_06_calendar_anticollision_ui.test.ts`) e [Informe de Avance del Sprint 3](./informes/SPRINT_3_INFORME_AVANCE.md) (**35 suites / 85 pruebas en verde**, `tsc --noEmit` y `next build` OK).
