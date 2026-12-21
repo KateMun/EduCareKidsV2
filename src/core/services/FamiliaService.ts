@@ -6,9 +6,11 @@ import type {
   UpdateFamiliaDTO,
 } from '../domain/entities/Familia.ts';
 import type { IFamiliaRepository } from '../domain/repositories/IFamiliaRepository.ts';
+import {
+  validarDocumentoIdentidad,
+  validarEmailFormato,
+} from './identityValidators.ts';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const DNI_NIE_REGEX = /^([0-9]{8}|[XYZ][0-9]{7})[A-HJ-NP-TV-Z]$/i;
 const PHONE_REGEX = /^[+]?[0-9\s-]{9,15}$/;
 const POSTAL_CODE_REGEX = /^[0-9]{5}$/;
 
@@ -63,6 +65,18 @@ export class FamiliaService {
     const familia = this.familiaRepo.findById(id);
     if (!familia) {
       throw new FamiliaNotFoundError(`No existe ninguna familia con ID ${id}`);
+    }
+    return familia;
+  }
+
+  /**
+   * READ: Verifica que el email tenga formato válido (@ y extensión correcta) y esté registrado y activo.
+   */
+  public obtenerPorEmailRegistrado(email: string): Familia {
+    const normalizedEmail = validarEmailFormato(email);
+    const familia = this.familiaRepo.findByEmail(normalizedEmail);
+    if (!familia || familia.activo !== 1) {
+      throw new FamiliaNotFoundError(`El email ${normalizedEmail} no está registrado en EduCare Kids`);
     }
     return familia;
   }
@@ -145,11 +159,11 @@ export class FamiliaService {
       throw new Error('La distancia en km respecto a la sede es obligatoria');
     }
 
-    if (data.dni_nie !== undefined && !DNI_NIE_REGEX.test(data.dni_nie.trim())) {
-      throw new Error(`Formato de DNI/NIE español inválido: ${data.dni_nie}`);
+    if (data.dni_nie !== undefined) {
+      validarDocumentoIdentidad(data.dni_nie);
     }
-    if (data.email !== undefined && !EMAIL_REGEX.test(data.email.trim())) {
-      throw new Error(`Formato de email inválido: ${data.email}`);
+    if (data.email !== undefined) {
+      validarEmailFormato(data.email);
     }
     if (data.telefono !== undefined && !PHONE_REGEX.test(data.telefono.trim())) {
       throw new Error(`Formato de teléfono inválido: ${data.telefono}`);
