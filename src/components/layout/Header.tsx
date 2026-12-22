@@ -32,6 +32,7 @@ export function Header() {
             <Link href="/tarifas" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Servicios y Tarifas</Link>
             <Link href="/catalogo" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Catálogo y Materias</Link>
             <Link href="/calendario" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Calendario</Link>
+            <Link href="/bonos" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Bonos Prepago</Link>
           </nav>
         </div>
         <Badge label="Sprint 1 · 3FN SQLite" />
